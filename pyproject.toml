@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdfx-cli"
+version = "1.0.0"
+description = "PDF triage & extraction toolkit built for agents, not humans: classify pages, extract text/tables/images, render what can't be extracted, then look at it."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "mainsoft2024" }]
+keywords = ["pdf", "extraction", "cli", "agents", "llm", "ocr", "text-extraction", "pdf-parser"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Text Processing",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "pymupdf>=1.24",
+]
+
+[project.optional-dependencies]
+tables = ["pdfplumber"]
+selftest = ["pillow"]
+all = ["pdfplumber", "pillow"]
+
+[project.urls]
+Homepage = "https://github.com/mainsoft2024/pdfx"
+Issues = "https://github.com/mainsoft2024/pdfx/issues"
+
+[project.scripts]
+pdfx = "pdfx:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
